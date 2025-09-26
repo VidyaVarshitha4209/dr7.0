@@ -1,2 +1,199 @@
-This is my First code
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <h1> Company Financial Dashboard </h1>
+    <title>Productivity Dashboard</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body {
+            background: #dedede;
+            font-family: Arial, sans-serif;
+        }
+        .container {
+            display: flex;
+            flex-direction: row;
+            padding: 40px;
+            gap:40px;
+            background: #dedede;
+            min-height: 100vh;
+        }
+        .left, .right {
+            background: #cacaca;
+            padding: 24px;
+            border-radius: 12px;
+            flex: 1;
+        }
+        .left {
+            max-width: 450px;
+        }
+        h3 {
+            margin-bottom: 12px;
+        }
+        #date-select {
+            margin-bottom: 16px;
+            width: 95%;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <!-- Left Section: Bars for Total, Profit, Loss -->
+    <div class="left">
+        <h3>Select Date</h3>
+        <select id="date-select"></select>
+        <canvas id="barChart" width="350" height="340"></canvas>
+        <div style="height:30px"></div>
+    </div>
 
+    <!-- Right Section: Line graph -->
+    <div class="right">
+        <h3>Profit and Loss Trend</h3>
+        <canvas id="lineChart" width="620" height="340"></canvas>
+    </div>
+</div>
+<script>
+    // Your data (dates, daily expenses, profit, loss from Excel)
+    const data = [
+        {date: "01-06-2025", expenses: 6583.0, profit: 3117.0, loss: 0.0},
+        {date: "02-06-2025", expenses: 18388.0, profit: 0.0, loss: 2827.8},
+        {date: "03-06-2025", expenses: 7191.0, profit: 3584.7, loss: 0.0},
+        {date: "04-06-2025", expenses: 16205.0, profit: 0.0, loss: 3418.8},
+        {date: "05-06-2025", expenses: 4241.0, profit: 2324.1, loss: 0.0},
+        {date: "06-06-2025", expenses: 16739.0, profit: 0.0, loss: 2566.8},
+        {date: "07-06-2025", expenses: 4834.0, profit: 4029.9, loss: 0.0},
+        {date: "08-06-2025", expenses: 19306.0, profit: 0.0, loss: 4401.0},
+        {date: "09-06-2025", expenses: 5570.0, profit: 2421.9, loss: 0.0},
+        {date: "10-06-2025", expenses: 16502.0, profit: 0.0, loss: 3202.5},
+        {date: "11-06-2025", expenses: 6408.0, profit: 3788.7, loss: 0.0},
+{date: "12-06-2025", expenses: 20339.0, profit: 0.0, loss: 4280.4},
+{date: "13-06-2025", expenses: 4166.0, profit: 3082.8, loss: 0.0},
+{date: "14-06-2025", expenses: 19904.0, profit: 0.0, loss: 3077.4},
+{date: "15-06-2025", expenses: 4539.0, profit: 3355.2, loss: 0.0},
+{date: "16-06-2025", expenses: 11322.0, profit: 0.0, loss: 2236.2},
+{date: "17-06-2025", expenses: 5020.0, profit: 2652.0, loss: 0.0},
+{date: "18-06-2025", expenses: 14829.0, profit: 0.0, loss: 3040.2},
+{date: "19-06-2025", expenses: 7355.0, profit: 3305.7, loss: 0.0},
+{date: "20-06-2025", expenses: 18705.0, profit: 0.0, loss: 2890.8},
+{date: "21-06-2025", expenses: 5861.0, profit: 4436.7, loss: 0.0},
+{date: "22-06-2025", expenses: 19553.0, profit: 0.0, loss: 3177.6},
+{date: "23-06-2025", expenses: 4032.0, profit: 4170.3, loss: 0.0},
+{date: "24-06-2025", expenses: 12438.0, profit: 0.0, loss: 1698.9},
+{date: "25-06-2025", expenses: 4522.0, profit: 1887.3, loss: 0.0},
+{date: "26-06-2025", expenses: 15370.0, profit: 0.0, loss: 1756.2},
+{date: "27-06-2025", expenses: 4369.0, profit: 3237.3, loss: 0.0},
+{date: "28-06-2025", expenses: 11808.0, profit: 0.0, loss: 2765.4},
+{date: "29-06-2025", expenses: 5431.0, profit: 3637.5, loss: 0.0},
+{date: "30-06-2025", expenses: 15032.0, profit: 0.0, loss: 2784.6},
+    ];
+    // Populate the select dropdown
+    const dateSelect = document.getElementById("date-select");
+    data.forEach((row, idx) => {
+        const opt = document.createElement("option");
+        opt.value = idx;
+        opt.innerText = row.date;
+        dateSelect.appendChild(opt);
+    });
+
+    // Set up Chart.js for the bar chart
+    let previousProfit = 0, previousLoss = 0;
+    function getBarsFor(index) {
+        // Find most recent profit/loss up to this date
+        let profit = previousProfit, loss = previousLoss;
+        for (let i = 0; i <= index; i++) {
+            if (data[i].profit > 0) profit = data[i].profit;
+            if (data[i].loss > 0) loss = data[i].loss;
+        }
+        previousProfit = profit;
+        previousLoss = loss;
+        return {
+            expenses: data[index].expenses,
+            profit,
+            loss,
+        };
+    }
+
+    // Initial bar chart data
+    const {expenses, profit, loss} = getBarsFor(0);
+    const barChart = new Chart(document.getElementById('barChart'), {
+        type: 'bar',
+        data: {
+            labels: ['Total Daily Expenses', 'Profit', 'Loss'],
+            datasets: [{
+                label: 'Amount',
+                data: [expenses, profit, loss],
+                backgroundColor: [
+                    '#8EC6C5',
+                    '#6eab7f',
+                    '#d88282'
+                ]
+            }]
+        },
+        options: {
+            indexAxis: 'y',
+            responsive: false,
+            plugins: {
+                legend: {display: false}
+            }
+        }
+    });
+
+    // Date selection handler
+    dateSelect.addEventListener('change', function() {
+        previousProfit = 0; previousLoss = 0;
+        const idx = parseInt(this.value);
+        const {expenses, profit, loss} = getBarsFor(idx);
+        barChart.data.datasets[0].data = [expenses, profit, loss];
+        barChart.update();
+    });
+
+    // Set up data for the line chart (Profit and Loss trend)
+    let profitTrend = [];
+    let lossTrend = [];
+    let prevProfit = 0, prevLoss = 0;
+    data.forEach(row => {
+        prevProfit = row.profit > 0 ? row.profit : prevProfit;
+        prevLoss = row.loss > 0 ? row.loss : prevLoss;
+        profitTrend.push(prevProfit);
+        lossTrend.push(prevLoss);
+    });
+
+    const lineChart = new Chart(document.getElementById('lineChart'), {
+        type: 'line',
+        data: {
+            labels: data.map(row => row.date),
+            datasets: [
+                {
+                    label: 'Profit',
+                    data: profitTrend,
+                    borderColor: '#357a38',
+                    backgroundColor: '#357a3833',
+                    pointBackgroundColor: '#357a38',
+                    pointBorderColor: '#357a38',
+                    fill: false,
+                    tension: 0.35
+                },
+                {
+                    label: 'Loss',
+                    data: lossTrend,
+                    borderColor: '#c62828',
+                    backgroundColor: '#c6282833',
+                    pointBackgroundColor: '#c62828',
+                    pointBorderColor: '#c62828',
+                    fill: false,
+                    tension: 0.35
+                }
+            ]
+        },
+        options: {
+            scales: {
+                x: { title: { display: true, text: 'Date' } },
+                y: { title: { display: true, text: 'Amount' } }
+            }
+        }
+    });
+</script>
+</body>
+</html>
+
+pleasee I'm requesting you.....
