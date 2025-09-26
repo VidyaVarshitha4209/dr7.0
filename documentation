@@ -1,0 +1,246 @@
+
+
+
+
+
+
+
+AI POWERED FINANCIAL DASHBOARD ARCHITECTURE WITH CHATBOT INTEGRATION
+
+
+
+
+
+
+
+
+
+
+
+
+
+Table of Contents:
+1.Abstract
+2.Problem Statement
+3.What the Project Is
+4.Purpose and Motivation
+5.Technologies Used
+6.Final Outcome
+7.System Architecture
+8.Modules and Features
+  8.1 Dashboard Module
+  8.2 Machine Learning Module
+  8.3 Chatbot Module
+  8.4 Backend and API Integration
+  8.5 Frontend Interface
+9.Data Description
+10.Model Training and Evaluation
+11.Implementation Screenshots
+12.Challenges Faced
+13.Future Enhancements
+14.Conclusion
+
+1.Abstract:
+This project focuses on the development of an AI-powered financial dashboard integrated with a chatbot to provide intelligent financial data analysis. Users often work with Excel files containing large sets of financial information but face challenges in quickly interpreting trends, predicting outcomes, or identifying sensitive data. This system addresses those challenges by allowing users to upload Excel files and automatically receive predictions such as profit or loss status and confidential data classification, using a Multinomial Naive Bayes machine learning model.
+The application is built using Python (Flask) and pandas for backend data processing, with a web-based dashboard for visualizing results through graphs and tables. A built-in chatbot interface allows users to ask natural language questions like “What is the refund amount on 01-04-2024?” and receive accurate responses based on the processed data. The entire system is hosted on AWS EC2, enabling real-time access, scalability, and cloud-based deployment. This solution streamlines financial analysis, improves decision-making, and enhances user experience through automation and AI.
+
+2.Problem Statement:
+In many businesses and financial operations, data is commonly maintained in Excel spreadsheets. While spreadsheets are versatile, analyzing large volumes of financial data to make informed decisions can be time-consuming, error-prone, and difficult for users without strong technical or analytical skills. Identifying patterns like profit/loss trends or confidential entries often requires manual effort and domain knowledge.
+Furthermore, the lack of interactive tools for exploring such data adds to the complexity. Most users cannot quickly ask questions like “What was the refund amount on a specific date?” or “How many entries are confidential?” without going through the data manually.
+There is a growing need for a smart, automated system that not only processes and visualizes financial data but also allows users to interact with it in natural language.
+To address this need, our project proposes an AI-powered financial dashboard with chatbot integration that:
+•	Allows users to upload Excel-based financial data,
+•	Uses machine learning (Multinomial Naive Bayes) to predict outcomes like profit/loss and confidential status,
+•	Provides interactive charts and summaries for visualization, and
+•	Integrates a chatbot to answer user queries and guide them through the insights.
+This system improves data accessibility, reduces manual work, and enhances decision-making through a user-friendly and intelligent platform.
+
+3.What the Project Is:
+This project is a complete web-based financial data analysis platform that combines machine learning, data visualization, and natural language interaction. It allows users to upload financial data in Excel format, processes the data using a trained machine learning model, and provides predictive insights like whether a record indicates a profit or a loss, and whether the data is confidential.
+The dashboard visualizes this data through interactive charts and tables, making it easy to understand patterns and trends. Additionally, an integrated chatbot allows users to ask questions in plain English (e.g., refund amounts by date, summary statistics) and receive instant answers. The backend logic is powered by Flask and pandas, and the system is deployed on AWS EC2, making it accessible over the internet and suitable for real-world applications.
+Overall, this project is designed to simplify complex financial analysis and enhance user interaction by leveraging AI and cloud computing technologies.
+
+4.Purpose and Motivation:
+In today’s data-driven environment, organizations generate and store vast amounts of financial data in Excel files. While spreadsheets are commonly used for data entry and storage, they lack advanced analytical capabilities and become difficult to interpret as the volume of data increases. Stakeholders, especially those without technical expertise, often struggle to gain timely insights from this data, which can lead to delayed or poorly informed business decisions.
+The purpose of this project is to build an intelligent, user-friendly platform that bridges the gap between raw financial data and actionable insights. By integrating machine learning, interactive dashboards, and a natural language chatbot, this system empowers users to:
+•	Automatically predict profit/loss and confidentiality status from financial data,
+•	Visualize trends and summaries through intuitive graphs and tables,
+•	Ask questions and receive real-time answers without needing to manually analyze the spreadsheet.
+The motivation behind this project comes from real-world scenarios where business professionals, finance teams, and decision-makers often rely on outdated manual methods to analyze their data. This approach is not only inefficient but also prone to human error. By automating prediction and integrating a chatbot for easy communication, we aim to reduce complexity, increase accuracy, and make financial analysis accessible to everyone, regardless of their technical background.
+Additionally, deploying the system on AWS EC2 enables cloud-based access, allowing the tool to be used remotely, shared among teams, and scaled as needed — aligning with modern digital transformation goals in organizations.
+
+5.Technologies Used:
+Component	Technological Stacks
+ML Model	Python, scikit-learn, pandas
+Web Framework	Flask
+Chatbot	ChatGPT API
+Frontend	HTML, CSS, JavaScript
+Charts	Plotly 
+File Upload & Handling	pandas (Excel reading)
+Deployment	AWS 
+Data Format	Excel (.xlsx, .csv)
+
+6.Final Outcome:
+We successfully built and deployed a financial dashboard that:
+•	Reads Excel files,
+•	predicts outcome using linear regression,
+•	Multinomial naive bayes is used to matche user text question to the predefined answer,
+•	Displays results as graphs,
+•	Integrates a chatbot to answer financial queries,
+•	Is hosted on AWS EC2 and accessible via a browser.
+
+7.System Architecture:
+The system architecture consists of a user interacting with a chatbot, which sends queries to a Python backend hosted on AWS EC2. The backend uses pandas to read and analyze financial data from Excel files. The results are displayed on the dashboard and also sent back through the chatbot for user-friendly interaction. This setup ensures real-time, accurate responses and visual insights.
+
+ 
+
+8.Modules and Features:
+8.1 Dashboard Module
+•	Upload Excel files
+•	Display predictions in tables and charts
+8.2 Machine Learning Module
+•	Trains a Multinomial Naive Bayes model
+•	Predicts profit/loss and confidential status
+•	Model stored as .pkl and loaded during runtime
+8.3 Chatbot Module
+•	Users ask queries like:
+o	“How many entries are in loss?”
+o	“Which rows are confidential?”
+•	Chatbot gives responses using backend logic or GPT API
+8.4 Backend and API Integration
+•	Flask handles routing:
+o	/upload: process Excel file
+o	/predict: return ML predictions
+o	/chat: receive and respond to queries
+8.5 Frontend Interface
+•	Simple web UI with:
+o	File upload button
+o	Display area for graphs and chatbot
+o	Responsive design
+
+9.Data Description:
+The Excel file contains rows of financial data with fields like:
+ID	Revenue	Expenses	Status	Confidential
+1	100000	95000	Profit	No
+2	80000	90000	Loss	Yes
+•	Status: label for ML
+•	Confidential: binary label (Yes/No)
+
+10.Model Training and Evaluation:
+1. Data Preprocessing using Label Encoding and Vectorization
+Before feeding the data into the model, all categorical (non-numerical) features needed to be converted into numerical formats:
+•	Label Encoding was used to convert target labels such as:
+o	“Profit” / “Loss” → 1 / 0
+o	“Confidential” / “Non-confidential” → 1 / 0
+•	Vectorization was applied to any textual fields (if present), such as product categories, descriptions, or tags. Tools like CountVectorizer or TfidfVectorizer from scikit-learn were used to transform these text features into numerical feature vectors.
+This ensured the model received consistent, numerical input suitable for classification.
+2. Model: Multinomial Naive Bayes
+•	The Multinomial Naive Bayes classifier is particularly well-suited for discrete features such as counts or frequencies.
+•	It works on the assumption that features are conditionally independent given the class, which, while a simplification, often yields good results for classification problems.
+•	This model was chosen because:
+o	It is lightweight and fast to train.
+o	It performs well with limited data.
+o	It works efficiently with high-dimensional feature spaces (especially after vectorization).
+3. Train/Test Split: 80/20
+•	The dataset was divided into two parts:
+o	80% of the data was used for training the model.
+o	20% was used for evaluating the model’s performance on unseen data.
+•	This train/test split helps ensure that the model generalizes well and is not simply memorizing the training data.
+from sklearn.model_selection import train_test_split
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
+4. Model Accuracy: ~85%
+•	After training, the model achieved an accuracy of approximately 85% on the test data.
+•	This means the model correctly predicted the output for 85 out of every 100 records in the test set.
+•	Additional performance metrics such as precision, recall, and F1-score were also evaluated using classification_report() from scikit-learn to confirm balanced performance across classes.
+from sklearn.metrics import accuracy_score, classification_report
+y_pred = model.predict(X_test)
+accuracy = accuracy_score(y_test, y_pred)
+report = classification_report(y_test, y_pred)
+•	The confusion matrix showed a good balance between true positives and true negatives, confirming that the model performed well in both profit/loss and confidential/non-confidential prediction.
+11.Implementation Screenshots: 
+ 
+
+ 
+ 
+ 
+
+12.Challenges Faced:
+o	Parsing Excel files with inconsistent formats
+o	Training model with small datasets
+o	Making chatbot responses dynamic
+o	EC2 permissions and server deployment
+
+13.Future Enhancements:
+o	Add user login and authentication
+o	Use advanced ML models (Random Forest, XGBoost)
+o	Voice-enabled chatbot
+o	Support live Google Sheets instead of static Excel
+
+14.Conclusion and Work Summary:
+This project successfully integrated machine learning, web development, and chatbot interaction into a unified, deployable solution aimed at simplifying financial data analysis. By enabling users to upload Excel files and automatically receive predictive insights—such as profit or loss status and data confidentiality—the system significantly reduces the need for manual data interpretation.
+The use of a Multinomial Naive Bayes model ensures efficient and accurate classification of financial outcomes, while the interactive dashboard presents the results through clear and user-friendly visualizations. Furthermore, the integration of a chatbot enhances accessibility by allowing users to interact with the system in natural language, eliminating the need for technical expertise.
+The application is hosted on AWS EC2, making it available on the cloud, and ensuring scalability, performance, and real-time access. This end-to-end solution not only improves the speed and accuracy of financial decision-making but also demonstrates how artificial intelligence and modern web technologies can be combined to solve real-world business problems.
+Overall, the project serves as a practical example of how automation and AI can empower organizations and individuals to make informed decisions with minimal effort.
+1. Project Planning & System Design
+Contributors: Prasanna, Vidya
+•	Defined the project scope and objectives
+•	Identified key features and target use-cases
+•	Designed the system architecture and workflow
+•	Selected tools and technologies (Flask, AWS, ML algorithms)
+
+2. Machine Learning Module
+Contributors: Anu, Ramesh
+•	Collected and prepared sample financial datasets in Excel format
+•	Performed data preprocessing using pandas and NumPy
+•	Implemented the Multinomial Naive Bayes model using scikit-learn
+•	Trained and validated the model
+•	Serialized the model using .pkl files for use in the backend
+•	Evaluated model accuracy and optimized performance
+
+3. Backend Development
+Contributors: Prasanna, Ramya
+•	Developed Flask API endpoints for:
+o	File upload
+o	Prediction processing
+o	Chatbot query handling
+•	Integrated the ML model with the Flask server
+•	Wrote logic for interpreting chatbot queries using Python
+•	Managed error handling, data validation, and response formatting
+
+4. Frontend & Dashboard UI
+Contributors: Deepika, Vidya
+•	Designed the user interface using HTML, CSS, and Bootstrap
+•	Integrated JavaScript and Chart.js/Plotly for dynamic graphs
+•	Connected frontend to backend using AJAX/fetch
+•	Created user-friendly forms for Excel upload and chatbot interaction
+•	Ensured the interface is responsive and accessible
+
+5. Chatbot Integration
+Contributors: Ramesh, Ramya
+•	Developed the chatbot logic to handle user queries
+•	Mapped questions to backend responses using rule-based/NLP techniques
+•	Ensured chatbot could answer date-wise, summary, and count-based queries
+•	Handled interaction between chatbot and prediction engine
+
+6. Deployment & Hosting (AWS EC2)
+Contributors: Prasanna, Anu
+•	Configured AWS EC2 instance (Ubuntu server)
+•	Installed and deployed the Flask app on the cloud
+•	Managed server startup scripts, firewall rules, and permissions
+•	Tested end-to-end system accessibility via public IP
+
+7. Documentation & Report Preparation
+Contributors: All Team Members
+•	Each member contributed to the content writing
+•	Screenshots and diagrams were collected collaboratively
+•	Proofreading and formatting were reviewed by the entire team
+•	Abstract, system architecture, and work division were finalized together
+•	
+Team Members:
+•	Ch. Vidya Varshitha (23P31A4209)
+•	P. Ramesh (23P31A4257)
+•	T. Deepika (23P31A4268)
+•	G. Prasanna (23P31A4223)
+•	L. Ramya (23P31A4244)
+•	M. Anu (23P31A4247)
+
